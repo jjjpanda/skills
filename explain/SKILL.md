@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Explain how a mechanism or design works by abstracting it into plain, simple terms — skipping line-by-line code traces, buzzwords, and boilerplate. Use whenever the answer is a mechanism, mental model, or comparison.
+description: Explain how a mechanism or design works by abstracting it into plain, simple terms; skipping line-by-line code traces, buzzwords, and boilerplate. Use whenever the answer is a mechanism, mental model, or comparison.
 ---
 
 ## Language Standard for User Output

@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach a technical concept piece by piece — calibrate to the user's level, build from what they know, check understanding at each step, and follow their curiosity rather than a fixed outline
+description: Teach a technical concept piece by piece. Calibrate to the user's level, build from what they know, check understanding at each step, and follow their curiosity rather than a fixed outline.
 ---
 
 ## Language Standard for User Output
