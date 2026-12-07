@@ -3,10 +3,6 @@ name: review-full
 description: Deep code review with symbol call-path tracing (LSP when available) and validated findings only
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 ## Scope
 
 Three modes only:

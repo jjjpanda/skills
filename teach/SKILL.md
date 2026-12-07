@@ -3,10 +3,6 @@ name: teach
 description: Teach a technical concept piece by piece. Calibrate to the user's level, build from what they know, check understanding at each step, and follow their curiosity rather than a fixed outline.
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 ## When to use
 
 The user wants to *understand* something interactively, piece by piece — not just get a one-shot explanation, fact, or fix. They may say "walk me through", "teach me", or invoke `/teach <topic>`. (For a one-shot explanation of a mechanism, use `explain`.)

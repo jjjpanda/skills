@@ -3,10 +3,6 @@ name: address-pr-comments
 description: Read PR review comments, validate each against code with symbol tracing (LSP when available), then apply fixes for confirmed valid issues
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 ## Scope
 
 Requires a PR number argument (e.g. `42`).

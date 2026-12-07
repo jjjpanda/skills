@@ -3,10 +3,6 @@ name: validate-completion
 description: Verify that claimed task completion actually achieves the underlying goal
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 Verify that claimed task completion actually works end-to-end against the user's request. Run real tests, builds, or checks where available — do not rely on code inspection alone.
 
 **Validation Checklist:**

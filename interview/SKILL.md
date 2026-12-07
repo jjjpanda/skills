@@ -3,10 +3,6 @@ name: interview
 description: Explore a codebase and interview the user to deeply understand scope, intent, and constraints — then execute whatever followup action was requested
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 Understand the user's goal through codebase exploration and targeted questioning, then act on the instruction given.
 
 ## Process

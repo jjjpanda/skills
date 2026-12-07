@@ -3,10 +3,6 @@ name: explain
 description: Explain how a mechanism or design works by abstracting it into plain, simple terms; skipping line-by-line code traces, buzzwords, and boilerplate. Use whenever the answer is a mechanism, mental model, or comparison.
 ---
 
-## Language Standard for User Output
-
-Follow the Communication section in the global rules file (`CLAUDE.md` / `AGENTS.md` / `GEMINI.md`).
-
 Abstract the mechanism before referencing code. Give the reader a clear mental model in plain English, not a compressed transcript of lines or a rigid template.
 
 ## Rules
