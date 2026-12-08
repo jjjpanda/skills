@@ -1,6 +1,6 @@
 ---
 name: address-pr-comments
-description: Read PR review comments, validate each against code with symbol tracing (LSP when available), then apply fixes for confirmed valid issues
+description: Read PR review comments, validate each against code with symbol tracing, then apply fixes for confirmed valid issues
 ---
 
 ## Scope
@@ -41,26 +41,16 @@ Incorporate any corrections, then proceed.
 
 ## Validation
 
-When an `LSP` tool is available in the active harness (in Claude Code, it is deferred — run `ToolSearch(query: "select:LSP")` once before the first trace so `documentSymbol`/`findReferences`/etc. resolve), use LSP-driven tracing; otherwise enumerate symbols from the full file and trace callers, references, definitions, and types using workspace text search and full-file reads.
-
 For each confirmed comment (inline, review, general):
 
 **Explain first**: state your understanding of the claim and what a concrete failure would look like before tracing.
 
 1. Read the full referenced file.
-2. Locate the relevant symbol (`documentSymbol` via LSP when available, or by inspecting declarations in the file).
-3. Trace before accepting or rejecting the claim:
-   - If LSP is available:
-     - `prepareCallHierarchy` + `incomingCalls`/`outgoingCalls` to verify call context
-     - `findReferences` to check all usage sites
-     - `goToDefinition`/`goToImplementation` to inspect dependencies
-     - `hover` to confirm types and signatures
-     - Fall back to workspace text search only if LSP cannot resolve the symbol
-   - If LSP is unavailable:
-     - Search across the workspace for symbol usages, callers, and implementations, and read each definition and call site in full
-4. Trace callers (`incomingCalls` or search-based call-chain reads) up the full caller chain to a user-visible entry point. Code only reachable from diagnostics, stats collection, or logging paths does not qualify — reject it.
+2. Locate the relevant symbol by inspecting declarations in the file.
+3. Trace before accepting or rejecting the claim: search the workspace for usages, callers, and implementations, and read each definition and call site in full.
+4. Trace callers up the full caller chain to a user-visible entry point. Code only reachable from diagnostics, stats collection, or logging paths does not qualify — reject it.
 5. Accept the claim only if you can confirm a concrete, reproducible failure: specific inputs → specific bad output, reachable from a relevant entry point with user-visible impact. Structural asymmetry alone does not satisfy this bar.
-6. If LSP cannot resolve a symbol and text search is the fallback (SQL, CUDA, external schemas, or non-LSP harnesses): do not assert absence of an external artifact (schema column, table field, enum value) based on pattern matching. If it cannot be verified by reading actual definitions in the repo, reject it.
+6. For SQL, CUDA, or external schemas: do not assert absence of an external artifact (schema column, table field, enum value) based on pattern matching. If it cannot be verified by reading actual definitions in the repo, reject it.
 7. Reject the claim if it's already handled elsewhere, if the concern is stylistic only, or if you cannot state exact conditions that trigger it.
 
 ---
@@ -71,7 +61,7 @@ For each accepted claim, apply the minimal correct fix:
 
 - Edit only the code directly implicated — no opportunistic cleanup.
 - Do not add comments.
-- After edits, re-trace (with LSP when available, otherwise workspace search + full-file reads) to confirm the fix doesn't break call sites or type contracts.
+- After edits, re-trace (workspace search + full-file reads) to confirm the fix doesn't break call sites or type contracts.
 
 ---
 

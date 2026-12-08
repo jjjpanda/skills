@@ -1,6 +1,6 @@
 ---
 name: review-full
-description: Deep code review with symbol call-path tracing (LSP when available) and validated findings only
+description: Deep code review with symbol call-path tracing and validated findings only
 ---
 
 ## Scope
@@ -43,27 +43,17 @@ Flag any of these that the doc section omits or understates. A missing claim in 
 
 Skip Pass 2 for non-code files (`.md`, `.txt`, `.json`, `.yaml`, config files, etc.).
 
-When an `LSP` tool is available in the active harness (in Claude Code, it is deferred — run `ToolSearch(query: "select:LSP")` once before the first call so `documentSymbol`/`findReferences`/etc. resolve), use LSP-driven tracing; otherwise enumerate symbols from the full file and trace callers, references, definitions, and types using workspace text search and full-file reads.
-
 For each changed file (smallest → largest):
 
 1. Read the full file.
-2. Enumerate all symbols in the file (`documentSymbol` via LSP when available, or by inspecting declarations in the file).
-3. For each changed symbol, trace fully before forming any claim:
-   - If LSP is available:
-     - `prepareCallHierarchy` + `incomingCalls`/`outgoingCalls` to map the call graph
-     - `findReferences` to see every usage site before claiming misuse
-     - `goToDefinition`/`goToImplementation` to navigate dependencies
-     - `hover` to verify type signatures and API contracts
-     - Fall back to workspace text search only when LSP cannot resolve a symbol
-   - If LSP is unavailable:
-     - Search across the workspace for symbol usages, callers, and implementations, and read each definition and call site in full
+2. Enumerate all symbols in the file by inspecting its declarations.
+3. For each changed symbol, trace fully before forming any claim: search the workspace for usages, callers, and implementations, and read each definition and call site in full.
 4. For every candidate issue that survives tracing:
    - Read every file involved in the call path.
-   - Trace callers (`incomingCalls` or search-based call-chain reads) up the full caller chain to a user-visible entry point. Code only reachable from diagnostics, stats collection, or logging paths does not qualify — discard it.
+   - Trace callers up the full caller chain to a user-visible entry point. Code only reachable from diagnostics, stats collection, or logging paths does not qualify — discard it.
    - Confirm a concrete, reproducible failure: specific inputs → specific bad output, reachable from a relevant entry point with user-visible impact. Structural asymmetry alone does not satisfy this bar.
-   - Verify the issue isn't already handled elsewhere via `findReferences` or workspace text search.
-   - If LSP cannot resolve a symbol and text search is the fallback (SQL, CUDA, external schemas, or non-LSP harnesses): do not assert absence of an external artifact (schema column, table field, enum value) based on pattern matching. If it cannot be verified by reading actual definitions in the repo, discard it.
+   - Verify the issue isn't already handled elsewhere via workspace text search.
+   - For SQL, CUDA, or external schemas: do not assert absence of an external artifact (schema column, table field, enum value) based on pattern matching. If it cannot be verified by reading actual definitions in the repo, discard it.
    - If you cannot state exact conditions that trigger it, discard it.
 5. Only report findings that survive full validated tracing.
 
