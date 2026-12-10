@@ -18,6 +18,13 @@ If PR: run `gh repo view --json owner,name` for inline comment API calls.
 
 ## Review
 
+Report only implementation gaps and documentation gaps. Disregard anything about missing tests or test coverage — never report it.
+
+First read the repo's guideline files, such as `CLAUDE.md` or `AGENTS.md`. If they ask for simple code or lean docs:
+- Do not flag missing comments, docstrings, or prose they discourage.
+- Do not suggest fixes that add complexity.
+- Still report every real bug and every misleading doc.
+
 Two passes. Run both.
 
 ### Pass 1 — Claims → code
@@ -25,8 +32,6 @@ Two passes. Run both.
 Read the diff (and PR description if available) as a list of behavioral claims: new guards, new branches, new constants, renamed semantics, changed invariants. For each claim:
 
 - Trace the execution path from an entry point to the new code.
-- If the repo has test infrastructure (test files exist alongside or near the changed code), confirm at least one test exercises that path. If none does, it is a finding.
-- Skip the test-coverage check entirely for repos with no test files, config-only changes, or non-code files.
 - Also scan for removed guards, validations, or invariants — their absence is a finding if no replacement exists.
 
 **Doc gap check** — run only when the diff includes documentation files (READMEs, guides, `.md`/`.rst`/`.txt` docs):
