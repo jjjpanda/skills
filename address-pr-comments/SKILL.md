@@ -9,7 +9,7 @@ One argument: a PR number or a findings JSON file.
 
 **PR**: fetch the PR, its diff, and all three comment kinds with `--paginate` (inline `pulls/{pr}/comments`, review-level `pulls/{pr}/reviews`, general `issues/{pr}/comments`). Stop if `git rev-parse HEAD` differs from `headRefOid`.
 
-**File**: no GitHub calls. Stop if HEAD differs from `commit` or the [local scope](../review-full/SKILL.md#scope) yields a different `snapshot`. Validate against that snapshot. Null `line` means file deletion.
+**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. Null `line` means an empty or deleted file.
 
 Mark a comment Skipped if you can't find what it refers to or can't interpret it.
 
@@ -28,7 +28,7 @@ Otherwise reject it. Also reject structural asymmetry alone and purely stylistic
 ## Fix
 
 Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments.
-For `staged`, do not stage the fix.
+For `staged`, check the working copy first. Skip fixes already present or overlapping unstaged edits. Leave fixes unstaged.
 
 ## Output
 

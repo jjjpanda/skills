@@ -8,7 +8,7 @@ Takes a PR number and a findings JSON file. Post only entries with no `verdict`.
 ## Prepare
 
 For each entry:
-- Re-anchor `line` at PR head. Skip obsolete findings. Keep null `line` only for deletions still causing regressions.
+- Re-anchor `line` at PR head. Skip obsolete findings. Keep null `line` only for empty or deleted files.
 - Skip it if an existing comment on that path makes the same claim.
 
 Confirm the PR and the comment count with the user before posting.
