@@ -9,7 +9,7 @@ Findings pass between agents as `review-full` JSON files. Post nothing to the PR
 
 ## Ledger
 
-Keep a ledger in this session only. For each finding, store the path, the claim in one phrase, the verdict and the reason. For each round, store the findings file and the commit. Match findings on path + claim, never on line, since each commit shifts lines.
+The ledger is the rounds' findings JSON files, with the `verdict` and `reason` that `address-pr-comments` writes into each entry. For each round, also note the commit. Match findings on path + claim, never on line, since each commit shifts lines.
 
 Never pass the ledger or another agent's trace to an agent.
 
@@ -20,7 +20,7 @@ Never pass the ledger or another agent's trace to an agent.
 3. If the array is empty, stop: success.
 4. **Filter**: drop findings the ledger already marks rejected or skipped, keeping their old verdict. If nothing is left, stop with `Re-raised only findings already rejected or skipped`.
 5. **Conflicts**: if a finding reverses an earlier accepted fix, ask the user to rule. Edit or drop the entry to match before the fix agent sees it.
-6. **Fix**: write the rest to a new file. Run a fresh foreground subagent on `address-pr-comments` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason. Record the verdicts.
+6. **Fix**: write the rest to a new file. Run a fresh foreground subagent on `address-pr-comments` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason.
 7. **Commit**: if files changed, check that the diff matches only the accepted fixes, otherwise stop. Make one commit with a one-line message and push. If the push is rejected, stop. Never force.
 8. Stop at the round cap.
 

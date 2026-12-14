@@ -27,6 +27,8 @@ Don't report a code issue unless:
 
 Structural asymmetry alone is not a finding.
 
+Don't run the repo's tests or reuse its existing checks to judge correctness. Use static analysis, or a new check you write outside the repo.
+
 ## Output
 
 Write a JSON array to the output path, or a new file in the OS temp folder. Never inside the repo.
