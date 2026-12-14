@@ -1,6 +1,6 @@
 ---
 name: address-pr-comments
-description: Read PR review comments or a review-full findings JSON file, validate each against code with symbol tracing, then apply fixes for confirmed valid issues
+description: Read PR review comments or a review-full findings JSON file, validate each, then apply fixes for confirmed valid issues
 ---
 
 ## Scope
@@ -13,15 +13,15 @@ One argument: a PR number or a findings JSON file from `review-full`.
 
 Then show a table of each comment's claim as you read it (`# | Author | File:Line | Claim`) and ask the user to correct misreads before tracing. If the caller says nobody is there to answer, skip this.
 
-Mark a comment Skipped if it has no code reference or you can't interpret it.
+Mark a comment Skipped if it has no file reference or you can't interpret it.
 
 ## Validate
 
-Trace each claim through its callers before judging it. Accept it only if it reaches a user-visible entry point (not only diagnostics, stats or logging) and you can state the inputs that trigger it. Reject it if it is handled elsewhere, purely stylistic, or rests on guessing an external schema you can't read in the repo.
+Reject a claim that `review-full` would not report as a finding, or that is purely stylistic.
 
 ## Fix
 
-Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments. Re-check call sites after editing.
+Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments.
 
 ## Output
 

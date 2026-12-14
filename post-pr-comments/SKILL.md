@@ -8,7 +8,7 @@ Takes a PR number and a findings JSON file. Post entries with no `verdict` or wi
 ## Prepare
 
 For each entry:
-- If its `commit` differs from the PR's `headRefOid`, find the same code at the head and move `line`. Skip it if the code is gone or already fixed.
+- Find its code at the PR head and move `line` to match. Skip it if the code is gone or already fixed.
 - Skip it if an existing inline comment on that path makes the same claim.
 
 Confirm the PR and the comment count with the user before posting.
@@ -17,7 +17,7 @@ Confirm the PR and the comment count with the user before posting.
 
 One `gh api repos/{owner}/{repo}/pulls/{pr}/comments` call per entry, with `commit_id={headRefOid}`, `path`, `line`, `side=RIGHT`, and the body `summary`, a blank line, then `evidence`.
 
-A 422 means the line isn't in the new file. Retry once with `subject_type=file` instead of `line` and `side`, and put `(line {line})` in the body. If a call times out, check the PR's comments before retrying.
+If the line can't be anchored, post a file-level comment instead, with `(line {line})` in the body.
 
 ## Output
 

@@ -17,12 +17,10 @@ Report only implementation gaps and documentation gaps. Never report missing tes
 
 Follow the repo's guideline files (`CLAUDE.md`, `AGENTS.md`). If they ask for lean code or docs, don't flag missing comments or suggest fixes that add complexity.
 
-**Claims → code**: treat the diff and PR description as behavioral claims and check each against the code. A removed guard or invariant with no replacement is a finding.
+A doc that omits or understates what its script does (elevation, env vars, side effects, prerequisites) is a finding.
 
-**Doc gaps**: when a changed doc describes a script, read the whole script. Flag what the doc omits or understates: required elevation, env vars, side effects (lingering processes, broad kills, files written elsewhere, network calls), and prerequisites the old doc listed but the new one dropped.
-
-**Code → failures**: for each changed symbol, trace its callers before forming a claim. Report a finding only if:
-- it reaches a user-visible entry point (not only diagnostics, stats or logging),
+Don't report a code issue unless:
+- it reaches a user-visible entry point, not only diagnostics, stats or logging,
 - you can state the inputs that trigger it and the bad output,
 - it isn't handled elsewhere,
 - it doesn't rest on guessing an external schema, table or enum you can't read in the repo.

@@ -34,4 +34,4 @@ Result: <why it stopped, naming the round or file:line>
 
 For a conflict, show the two findings side by side.
 
-On any stop other than success, save the open findings to one temp JSON file and give its path. Open means no verdict or `skipped`, at the latest location and commit. Also list fixes that never reached the PR. If the cap hit right after a push, say the new head was not reviewed. The user can post the file with `post-pr-comments`.
+On any stop, save the open findings, if any, to one temp JSON file and give its path. Open means no verdict or `skipped`, at the latest location and commit. Also list fixes that never reached the PR. If the cap hit right after a push, say the new head was not reviewed. The user can post the file with `post-pr-comments`.
