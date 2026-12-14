@@ -92,6 +92,9 @@ Result: {one of}
   Stopped — push rejected at round {N}.
   Stopped — local HEAD does not match PR head.
   Stopped — HEAD is detached, no branch to push.
+  Stopped — checked-out branch is not the PR's branch.
+  Stopped — working tree is not clean.
+  Stopped — diff goes beyond the accepted fixes at round {N}.
   Stopped — review or fix agent failed at round {N}.
 ```
 
