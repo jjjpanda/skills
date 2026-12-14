@@ -11,7 +11,9 @@ One argument: a PR number or a findings JSON file from `review-full`.
 
 **File**: each entry (`commit`, `path`, `line`, `summary`, `evidence`) is one comment. Don't call GitHub. Stop if HEAD differs from the entries' `commit`.
 
-Then show a table of each comment's claim as you read it (`# | Author | File:Line | Claim`) and ask the user to correct misreads before tracing. If the caller says nobody is there to answer, skip this and mark any unclear claim Skipped.
+Then show a table of each comment's claim as you read it (`# | Author | File:Line | Claim`) and ask the user to correct misreads before tracing. If the caller says nobody is there to answer, skip this.
+
+Mark a comment Skipped if it has no code reference or you can't interpret it.
 
 ## Validate
 
