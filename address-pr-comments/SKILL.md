@@ -1,95 +1,49 @@
 ---
 name: address-pr-comments
-description: Read PR review comments, validate each against code with symbol tracing, then apply fixes for confirmed valid issues
+description: Read PR review comments or a findings JSON file, validate each, then apply fixes for confirmed valid issues
 ---
 
 ## Scope
 
-Requires a PR number argument (e.g. `42`).
+One argument: a PR number or a findings JSON file.
 
-Run `gh repo view --json owner,name` to populate `{owner}` and `{repo}`, then run in parallel:
-- `gh pr view {pr} --json number,headRefOid,baseRefName,headRepository,title`
-- `gh pr diff {pr}`
-- `gh api --paginate repos/{owner}/{repo}/pulls/{pr}/comments` — inline review comments
-- `gh api --paginate repos/{owner}/{repo}/pulls/{pr}/reviews` — review-level comments
-- `gh api --paginate repos/{owner}/{repo}/issues/{pr}/comments` — general PR comments
+**PR**: fetch the PR, its diff, and all three comment kinds with `--paginate` (inline `pulls/{pr}/comments`, review-level `pulls/{pr}/reviews`, general `issues/{pr}/comments`). Stop if `git rev-parse HEAD` differs from `headRefOid`.
 
-`--paginate` on all three: each returns 30 per page by default, so the newest comments are missing without it.
+**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. Null `line` means an empty or deleted file.
 
-**Branch check**: run `git rev-parse HEAD` and compare against `headRefOid` from the PR metadata. If they differ, stop and tell the user which branch/commit is checked out vs. what the PR expects — do not proceed until the working tree matches the PR source branch.
+Mark a comment Skipped if you can't find what it refers to or can't interpret it.
 
-**Before proceeding**, use your interactive question tool (`AskUserQuestion` / `ask_question`) to confirm the PR title, number, and total comment count with the user.
+## Validate
 
----
+If a comment asks for a design or behavior change, ask the user before making it. If nobody is there to answer, mark it Skipped with the question as the reason.
 
-## Pre-Validation Discussion
+Accept doc errors or omissions confirmed by the implementation. Accept code defects only if all of these hold:
+- it reaches a user-visible entry point, not only diagnostics, stats or logging,
+- you can state the inputs that trigger it and the bad output,
+- it isn't handled elsewhere,
+- it doesn't rest on an external schema, table or enum you can't read in the repo.
 
-Before any code tracing, for each comment extract the claimed issue and your interpretation of it, then present a summary table:
+Otherwise reject it. Also reject structural asymmetry alone and purely stylistic claims.
 
-```
-| # | Author | File:Line | Claim (your read) |
-|---|--------|-----------|-------------------|
-| 1 | alice  | foo.ts:42 | null check missing before .value access |
-...
-```
+## Fix
 
-Use your interactive question tool (`AskUserQuestion` / `ask_question`): "Does this interpretation look right? Flag any misreads before I start tracing."
-
-Incorporate any corrections, then proceed.
-
----
-
-## Validation
-
-For each confirmed comment (inline, review, general):
-
-**Explain first**: state your understanding of the claim and what a concrete failure would look like before tracing.
-
-1. Read the full referenced file.
-2. Locate the relevant symbol by inspecting declarations in the file.
-3. Trace before accepting or rejecting the claim: search the workspace for usages, callers, and implementations, and read each definition and call site in full.
-4. Trace callers up the full caller chain to a user-visible entry point. Code only reachable from diagnostics, stats collection, or logging paths does not qualify — reject it.
-5. Accept the claim only if you can confirm a concrete, reproducible failure: specific inputs → specific bad output, reachable from a relevant entry point with user-visible impact. Structural asymmetry alone does not satisfy this bar.
-6. For SQL, CUDA, or external schemas: do not assert absence of an external artifact (schema column, table field, enum value) based on pattern matching. If it cannot be verified by reading actual definitions in the repo, reject it.
-7. Reject the claim if it's already handled elsewhere, if the concern is stylistic only, or if you cannot state exact conditions that trigger it.
-
----
-
-## Fixes
-
-For each accepted claim, apply the minimal correct fix:
-
-- Edit only the code directly implicated — no opportunistic cleanup.
-- Do not add comments.
-- After edits, re-trace (workspace search + full-file reads) to confirm the fix doesn't break call sites or type contracts.
-
----
+Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments.
+For `staged` and PR findings, check the working copy first. Skip fixes already present or overlapping unstaged edits. For PR findings, also skip overlaps with staged edits. Leave fixes unstaged.
 
 ## Output
 
 ```
-## PR #{pr}: {title}
-
+## PR #{pr}: {title}        (or: ## Findings: {file})
 ### Accepted & Fixed
-- comment #{id} ({author}) file/path.ts:{line} — <what was wrong> → <what was changed>
-
+- #{id} ({author}) path:line — what was wrong → what changed
 ### Rejected
-- comment #{id} ({author}) — <one-line reason: already handled / not reproducible / stylistic>
-
-### Skipped (no code reference)
-- comment #{id} ({author}) — <brief note>
+- #{id} ({author}) — reason
+### Skipped
+- #{id} ({author}) — reason
 ```
 
-No prose. No positive feedback. If no comments: `No review comments found.`
+For a file, `#{id}` is the entry index and there is no author. If there are no comments: `No review comments found.`
 
----
+**File**: also write `verdict` (`accepted` / `rejected` / `skipped`) and `reason` into each entry, keeping every existing field.
 
-## Cleanup
-
-Use your interactive question tool (`AskUserQuestion` / `ask_question`) to ask: "Ready to delete the addressed comments?"
-
-If confirmed, delete each accepted (fixed) comment by its source type:
-- Inline review comment: `gh api -X DELETE repos/{owner}/{repo}/pulls/comments/{id}`
-- General PR comment: `gh api -X DELETE repos/{owner}/{repo}/issues/comments/{id}`
-
-Do not delete rejected or skipped comments.
+**PR**: ask whether to delete the accepted comments. If yes, delete inline ones via `pulls/comments/{id}` and general ones via `issues/comments/{id}`.
