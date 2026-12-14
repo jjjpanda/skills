@@ -18,7 +18,7 @@ Use your interactive question tool (`AskUserQuestion` / `ask_question`) to probe
 - Trade-offs: performance vs simplicity, new vs existing patterns
 - Integration: dependencies, shared state, reusability
 
-"Probe" means cover these topics — it does not mean ask vague questions. The user may see only the question, not your exploration, so each question must stand on its own: say what you found, name the files or items involved, and why the choice matters. Keep the wording simple: one decision per question, plain words, short options. Chunk questions 2-4 at a time. Follow up on vague answers. Present options with trade-offs. Stop interviewing when you have enough clarity to execute the requested action.
+The user may see only the question, not your exploration, so each question must stand on its own: say what you found, name the files or items involved, and why the choice matters. Keep the wording simple: one decision per question, plain words, short options. Chunk questions 2-4 at a time. Follow up on vague answers. Present options with trade-offs. Stop interviewing when you have enough clarity to execute the requested action.
 
 **3. Execute the Requested Action**
 The user's invocation tells you what to do after the interview. Parse the argument and act accordingly:

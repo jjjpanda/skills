@@ -1,6 +1,6 @@
 ---
 name: periodic-summary
-description: Generate a weekly, monthly, or quarterly summary from Obsidian periodic notes. Use for "weekly summary", "monthly summary", "quarterly summary", or "summarize this month". Confirms date range before summarizing.
+description: Generate a weekly, monthly, or quarterly summary from Obsidian periodic notes. Confirms date range before summarizing.
 ---
 
 The argument is `week`, `month` or `quarter`. Ask if it is missing.

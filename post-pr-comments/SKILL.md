@@ -15,7 +15,7 @@ Confirm the PR and the comment count with the user before posting.
 
 ## Post
 
-One `gh api repos/{owner}/{repo}/pulls/{pr}/comments` call per entry, with `commit_id={headRefOid}`, `path`, `line`, `side=RIGHT`, and the body `summary`, a blank line, then `evidence`.
+Post each entry as an inline comment with `commit_id={headRefOid}`, `path`, `line`, `side=RIGHT`, and the body `summary`, a blank line, then `evidence`.
 
 If the line can't be anchored, post a file-level comment instead, with `(line {line})` in the body.
 
