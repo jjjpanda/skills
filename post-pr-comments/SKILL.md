@@ -3,7 +3,7 @@ name: post-pr-comments
 description: Post review findings from a review-full JSON file as inline comments on a GitHub PR
 ---
 
-Takes a PR number and a findings JSON file. Post only entries with no `verdict`.
+Takes a PR number and a findings JSON file. Post only entries with no `verdict`. Entries with any verdict, `skipped` included, stay off the PR.
 
 ## Prepare
 

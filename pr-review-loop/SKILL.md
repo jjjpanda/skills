@@ -3,7 +3,7 @@ name: pr-review-loop
 description: Drive a PR to a clean review — isolated review and fix agents alternate each round, committing and pushing, until no findings remain. Use when asked to keep reviewing and fixing a PR until it passes.
 ---
 
-Takes a PR number. In one question, confirm the PR, the round cap (default 3), and permission to commit and push every round without asking again.
+Takes a PR number. In one question, confirm the PR, and the round cap (default 3).
 
 Findings pass between agents as `review-full` JSON files. Post nothing to the PR.
 
