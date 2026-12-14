@@ -49,4 +49,4 @@ Reply with only:
 Findings: <JSON path>
 ```
 
-Or `No findings.` plus the path. To post findings, use `post-pr-comments`. To fix them, use `address-pr-comments`.
+Or `No findings.` plus the path.

@@ -1,6 +1,6 @@
 ---
 name: periodic-summary
-description: Generate a weekly, monthly, or quarterly summary from Obsidian periodic notes. Confirms date range before summarizing.
+description: Generate a weekly, monthly, or quarterly summary from Obsidian periodic notes. Confirm date range before summarizing.
 ---
 
 The argument is `week`, `month` or `quarter`. Ask if it is missing.
@@ -37,7 +37,6 @@ No preamble, no closing paragraph.
 Read a few earlier notes of the same kind and match their writing style.
 
 - Terse, lowercase, first person implied. Brief opinions are fine when they carry signal.
-- No em-dashes. No AI tells like "leveraged", "delved", "streamlined", "showcased", "navigated", "fostered", "seamless", "robust" or "underscored".
 - First names only for people, never wikilinked.
 - Nest sub-bullets under their parent event.
 - **Named notes**: wikilink an entity that has its own note, with display text that fits the phrase.
@@ -54,7 +53,7 @@ Read a few earlier notes of the same kind and match their writing style.
 
 ## Self-check
 
-Before finishing, fix:
+Before finishing, fix and address:
 - Any line ending in `]])` that contains `([[`: alias the date and move it earlier.
 - Any `—`: split the bullet, nest a sub-bullet, or reword.
 - Any AI tells, inflated verbs or hedging.
