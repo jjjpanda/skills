@@ -1,8 +1,10 @@
 ---
 name: retire-handoff
-description: Prepare for session end. Hand off context to GitHub issue/PR/comment or markdown file, then give a prompt for the next session to pick back up. Use only when the user asks to end the session, e.g. "wrap up the session", "prepare for retirement", "handoff to next session".
+description: Hand off the session to a local markdown file and give a prompt to resume. Use only when the user asks to end, e.g. "wrap up the session" or "handoff to next session".
 ---
 
-1. **Wrap up.** Let running jobs and subagents finish naturally; note any still running and any uncommitted work.
-2. **Hand off** to an existing GitHub issue/PR comment, else a uniquely named markdown file. If the project allows, make the file temporary and untracked. Write for a reader with no context: goal, state, next steps, decisions, learnings — with links and SHAs. No secrets. Start it with: verify current state first; if this file is temporary, delete it once work has resumed. The handoff is the single source of truth.
-3. **Reply** with what got done and a next-session prompt in a code block, one short clause plus the handoff link, e.g. `look at <link>` or `your task is <link>`. If you want to add anything more, the handoff is incomplete: move it into the handoff.
+1. **Wrap up.** Let running work finish. Note anything still running or uncommitted.
+2. **Hand off.** Write a uniquely named, untracked markdown file in the project folder. Cover the goal, current state, decisions, next steps, and links or SHAs, for a reader with no context. Open it with: verify the current state first, never stage or commit this file, and delete it once work resumes. No secrets.
+3. **Reply** with what got done and a one-line prompt for the next session that gives the file's full path. Anything more belongs in the file.
+
+Never commit, push or post to GitHub to hand off.
