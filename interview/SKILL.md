@@ -18,7 +18,7 @@ The user may see only the question, not your exploration, so each question must 
 **3. Execute the Requested Action**
 The user's invocation tells you what to do after the interview. Parse the argument and act accordingly:
 
-- `/interview and write a spec` → write `specs/[feature-name]-spec.md` (see spec format below)
+- `/interview and write a spec` → write `specs/[feature-name]-spec.md`
 - `/interview to identify scope` → summarize scope, boundaries, and open questions in a clear response
 - `/interview and make the changes` → implement directly based on gathered context
 - `/interview` (no arg) → present a synthesis of what you learned and ask what to do next

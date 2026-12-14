@@ -8,7 +8,7 @@ Takes a PR number and a findings JSON file. Post only entries with no `verdict`.
 ## Prepare
 
 For each entry:
-- Find its code at the PR head and move `line` to match. Skip it if the code is gone or already fixed.
+- Re-anchor `line` at PR head. Skip obsolete findings. Keep null `line` only for deletions still causing regressions.
 - Skip it if an existing comment on that path makes the same claim.
 
 Confirm the PR and the comment count with the user before posting.
@@ -17,7 +17,7 @@ Confirm the PR and the comment count with the user before posting.
 
 Post each entry as an inline comment with `commit_id={headRefOid}`, `path`, `line`, `side=RIGHT`, and the body `summary`, a blank line, then `evidence`.
 
-If the line can't be anchored, post a file-level comment instead, with `(line {line})` in the body.
+For null or unanchorable lines, post file-level instead. Include `(line {line})` only when known.
 
 ## Output
 

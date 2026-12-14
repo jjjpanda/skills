@@ -19,7 +19,7 @@ Never pass the ledger or another agent's trace to an agent.
 2. **Review**: run a fresh foreground subagent on `review-full` with the PR number and a new temp output path. Tell it nobody is there to answer. Stop if it fails, the head moved, or the output isn't a JSON array.
 3. If the array is empty, stop: success.
 4. **Filter**: drop findings the ledger already marks rejected or skipped, keeping their old verdict. If nothing is left, stop with `Re-raised only findings already rejected or skipped`.
-5. **Conflicts**: if a finding reverses an earlier accepted fix, ask the user to rule. Edit or drop the entry to match before the fix agent sees it.
+5. **Conflicts**: ask the user about reversals of accepted fixes. Edit or drop findings accordingly, logging dismissals as `rejected` with reasons in the ledger. Stop if none remain.
 6. **Fix**: write the rest to a new file. Run a fresh foreground subagent on `address-pr-comments` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason.
 7. **Commit**: if files changed, check that the diff matches only the accepted fixes, otherwise stop. Make one commit with a one-line message and push. If the push is rejected, stop. Never force.
 8. Stop at the round cap.

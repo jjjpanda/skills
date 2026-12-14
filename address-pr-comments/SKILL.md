@@ -9,7 +9,7 @@ One argument: a PR number or a findings JSON file.
 
 **PR**: fetch the PR, its diff, and all three comment kinds with `--paginate` (inline `pulls/{pr}/comments`, review-level `pulls/{pr}/reviews`, general `issues/{pr}/comments`). Stop if `git rev-parse HEAD` differs from `headRefOid`.
 
-**File**: each entry (`commit`, `path`, `line`, `summary`, `evidence`) is one comment. Don't call GitHub. Stop if HEAD differs from the entries' `commit`.
+**File**: no GitHub calls. Stop if HEAD differs from `commit` or the [local scope](../review-full/SKILL.md#scope) yields a different `snapshot`. Validate against that snapshot. Null `line` means file deletion.
 
 Mark a comment Skipped if you can't find what it refers to or can't interpret it.
 
@@ -17,7 +17,7 @@ Mark a comment Skipped if you can't find what it refers to or can't interpret it
 
 If a comment asks for a design or behavior change, ask the user before making it. If nobody is there to answer, mark it Skipped with the question as the reason.
 
-Accept a defect claim only if all of these hold:
+Accept doc errors or omissions confirmed by the implementation. Accept code defects only if all of these hold:
 - it reaches a user-visible entry point, not only diagnostics, stats or logging,
 - you can state the inputs that trigger it and the bad output,
 - it isn't handled elsewhere,
@@ -28,6 +28,7 @@ Otherwise reject it. Also reject structural asymmetry alone and purely stylistic
 ## Fix
 
 Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments.
+For `staged`, do not stage the fix.
 
 ## Output
 

@@ -5,9 +5,11 @@ description: Deep code review with symbol call-path tracing and validated findin
 
 ## Scope
 
-- `staged` → `git diff --cached`. Read files with `git show :path`, not the working tree.
+- `staged` → `snapshot` = `git write-tree`.
 - PR number → `gh pr view {pr} --json headRefOid` and `gh pr diff {pr}`. Stop if `git rev-parse HEAD` differs from `headRefOid`.
-- no argument → `git diff HEAD` plus untracked files.
+- No argument (`working-tree`) → `snapshot` = `git write-tree` after `git add -A` in a temporary index copy (`GIT_INDEX_FILE`).
+
+Locally, review `git diff HEAD <snapshot>` and read `git show <snapshot>:<path>`.
 
 An optional output path may follow the scope. Confirm the scope with the user unless the caller says nobody is there to answer.
 
@@ -39,7 +41,8 @@ Write a JSON array to the output path, or a new file in the OS temp folder. Neve
    "evidence": "Cross-file evidence, 2-3 sentences. Empty if single-file." }]
 ```
 
-`line` is on the new side of the diff; for a removed guard, use the nearest surviving line. Write `[]` only after a finished review that found nothing. If the review fails, write nothing.
+For local findings add `scope` and `snapshot`. Use the nearest surviving `line`, or `null` for a deleted file.
+Write `[]` only after a finished review that found nothing. If the review fails, write nothing.
 
 Reply with only:
 
