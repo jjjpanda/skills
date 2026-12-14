@@ -9,7 +9,7 @@ Takes a PR number and a findings JSON file. Post entries with no `verdict` or wi
 
 For each entry:
 - Find its code at the PR head and move `line` to match. Skip it if the code is gone or already fixed.
-- Skip it if an existing inline comment on that path makes the same claim.
+- Skip it if an existing comment on that path makes the same claim.
 
 Confirm the PR and the comment count with the user before posting.
 
