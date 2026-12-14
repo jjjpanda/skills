@@ -39,7 +39,7 @@ The fix agent does read the findings the review agent wrote, so that much reason
 
 Repeat until a stop condition hits:
 
-0. **Refresh head** — re-run `gh pr view {pr} --json headRefOid`, `git rev-parse HEAD`, `git symbolic-ref -q HEAD`, and `git status --porcelain`. The two SHAs must match, `symbolic-ref` must resolve to the PR's branch, and the tree must be clean. Stop and report if any check fails.
+0. **Refresh head** — re-run `gh pr view {pr} --json headRefOid,headRefName`, `git rev-parse HEAD`, `git symbolic-ref -q HEAD`, and `git status --porcelain`. The two SHAs must match, `symbolic-ref` must resolve to the PR's branch, and the tree must be clean. Stop and report if any check fails.
 
    A SHA mismatch means the last push never landed, or someone else pushed to the branch. A detached HEAD passes the SHA check and then fails at step 7 with no upstream — after a full round of agent work has already run. Uncommitted changes would be reviewed but never pushed. Either way, stop — never review one tree and push another. Pass the refreshed value to the review agent.
 
@@ -97,4 +97,4 @@ Result: {one of}
 
 No prose beyond this. If halted on a conflict, show the two contradicting findings side by side.
 
-On any stop other than `No findings.`, save the open findings (every entry with no verdict or `skipped`, at its latest location) as one JSON array in the OS temp folder, with `commit` set to the last reviewed head, and give its path. If a push failed, also list the fixes that never reached the PR. If the cap hit right after a push, say the new head was not reviewed. The user can post the saved file with `post-pr-comments`.
+On any stop other than `No findings.`, save the open findings (every entry with no verdict or `skipped`, at its latest location) as one JSON array in the OS temp folder, each keeping the `commit` of the round that last reported it, and give its path. If a push failed, also list the fixes that never reached the PR. If the cap hit right after a push, say the new head was not reviewed. The user can post the saved file with `post-pr-comments`.
