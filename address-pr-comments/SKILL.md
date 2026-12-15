@@ -45,5 +45,6 @@ For `staged` and PR findings, check the working copy first. Skip fixes already p
 For a file, `#{id}` is the entry index and there is no author. If there are no comments: `No review comments found.`
 
 **File**: also write `verdict` (`accepted` / `rejected` / `skipped`) and `reason` into each entry, keeping every existing field.
+If every entry now has a `verdict`, ask whether to delete the file.
 
 **PR**: ask whether to delete the accepted comments. If yes, delete inline ones via `pulls/comments/{id}` and general ones via `issues/comments/{id}`.

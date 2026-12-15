@@ -29,3 +29,5 @@ For null or unanchorable lines, post file-level instead. Include `(line {line})`
 ```
 
 Each entry goes in exactly one section as `path:line — summary or reason`.
+
+If Skipped and Failed are both empty, ask whether to delete the findings file.
