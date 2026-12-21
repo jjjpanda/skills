@@ -9,18 +9,18 @@ Findings pass between agents as `review-full` JSON files. Post nothing to the PR
 
 ## Ledger
 
-The ledger is the rounds' findings JSON files, with the `verdict` and `reason` that `address-pr-comments` writes into each entry. For each round, also note the commit. Match findings on path + claim, never on line, since each commit shifts lines.
+The ledger is the rounds' findings JSON files, with the `verdict` and `reason` that `address-findings` writes into each entry. For each round, also note the commit. Match findings on path + claim, never on line, since each commit shifts lines.
 
 Never pass the ledger or another agent's trace to an agent.
 
 ## Each round
 
 1. **Check**: the PR's `headRefOid` equals local HEAD, HEAD is on the PR's branch (not detached), and the tree is clean. Otherwise stop.
-2. **Review**: run a fresh foreground subagent on `review-full` with the PR number and a new temp output path. Tell it nobody is there to answer. Stop if it fails, the head moved, or the output isn't a JSON array.
-3. If the array is empty, stop: success.
+2. **Review**: run a fresh foreground subagent on `review-full` with the PR number and a new temp output path. Tell it nobody is there to answer. Stop if it fails or the head moved.
+3. If it replies `No findings.` and wrote no file, stop: success. Otherwise stop as failed unless the file is a non-empty JSON array.
 4. **Filter**: drop findings the ledger already marks rejected or skipped, keeping their old verdict. If nothing is left, stop with `Re-raised only findings already rejected or skipped`.
 5. **Conflicts**: ask the user about reversals of accepted fixes. Edit or drop findings accordingly, logging dismissals as `rejected` with reasons in the ledger. Stop if none remain.
-6. **Fix**: write the rest to a new file. Run a fresh foreground subagent on `address-pr-comments` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason.
+6. **Fix**: write the rest to a new file. Run a fresh foreground subagent on `address-findings` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason.
 7. **Commit**: if files changed, check that the diff matches only the accepted fixes, otherwise stop. Make one commit with a one-line message and push. If the push is rejected, stop. Never force.
 8. Stop at the round cap.
 

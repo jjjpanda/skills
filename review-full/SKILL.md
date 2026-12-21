@@ -6,7 +6,7 @@ description: Deep code review with symbol call-path tracing and validated findin
 ## Scope
 
 - `staged` → `snapshot` = `git write-tree`.
-- PR number → `gh pr view {pr} --json headRefOid` and `gh pr diff {pr}`. Stop if `git rev-parse HEAD` differs from `headRefOid`. Rerun `gh pr view` just before writing JSON and abort if `headRefOid` changed.
+- PR number → `gh pr view {pr} --json headRefOid` and `gh pr diff {pr}`. Stop if `git rev-parse HEAD` differs from `headRefOid`. Rerun `gh pr view` just before writing JSON or replying `No findings.`, and abort if `headRefOid` changed.
 - No argument (`working-tree`) → `snapshot` = `git write-tree` after `git add -A`. For snapshot creation and reads, use a temporary index copy (`GIT_INDEX_FILE`) and temporary `GIT_OBJECT_DIRECTORY` with the repo's objects in `GIT_ALTERNATE_OBJECT_DIRECTORIES`. Clean up both on exit.
 
 Locally, review `git diff <base> <snapshot>` and read `git show <snapshot>:<path>`. Use HEAD as base. If unborn, use the empty tree (`git mktree` with empty stdin) and set `commit` to `null`.
@@ -33,7 +33,7 @@ Don't run the repo's tests or reuse its existing checks to judge correctness. Us
 
 ## Output
 
-Write a JSON array to the output path, or a new file in the OS temp folder. Never inside the repo.
+If there are findings, write a JSON array to the output path, or a new file in the OS temp folder. Never inside the repo.
 
 ```json
 [{ "commit": "<reviewed HEAD SHA>", "path": "src/foo.ts", "line": 42,
@@ -42,7 +42,7 @@ Write a JSON array to the output path, or a new file in the OS temp folder. Neve
 ```
 
 For local findings add `scope` and `snapshot`. Use the nearest surviving `line`, or `null` for an empty or deleted file.
-Write `[]` only after a finished review that found nothing. If the review fails, write nothing.
+If a finished review found nothing, or the review fails, write no file.
 
 Reply with only:
 
@@ -52,4 +52,4 @@ Reply with only:
 Findings: <JSON path>
 ```
 
-Or `No findings.` plus the path.
+If a finished review found nothing, reply with only `No findings.` If the review failed, reply with `Review failed:` and the reason.

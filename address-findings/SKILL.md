@@ -1,5 +1,5 @@
 ---
-name: address-pr-comments
+name: address-findings
 description: Read PR review comments or a findings JSON file, validate each, then apply fixes for confirmed valid issues
 ---
 
