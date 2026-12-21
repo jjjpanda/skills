@@ -37,6 +37,7 @@ If there are findings, write a JSON array to the output path, or a new file in t
 
 ```json
 [{ "commit": "<reviewed HEAD SHA>", "path": "src/foo.ts", "line": 42,
+   "kind": "bug | security | design | docs",
    "summary": "null check missing before .value access",
    "evidence": "Cross-file evidence, 2-3 sentences. Empty if single-file." }]
 ```
@@ -48,7 +49,7 @@ Reply with only:
 
 ```
 ## Review: <scope>
-- path:line — summary
+- path:line — [kind] summary
 Findings: <JSON path>
 ```
 
