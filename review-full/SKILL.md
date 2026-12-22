@@ -9,7 +9,7 @@ description: Deep code review with symbol call-path tracing and validated findin
 - PR number → `gh pr view {pr} --json headRefOid` and `gh pr diff {pr}`. Stop if `git rev-parse HEAD` differs from `headRefOid`. Rerun `gh pr view` just before writing JSON or replying `No findings.`, and abort if `headRefOid` changed.
 - No argument (`working-tree`) → `snapshot` = `git write-tree` after `git add -A`. For snapshot creation and reads, use a temporary index copy (`GIT_INDEX_FILE`) and temporary `GIT_OBJECT_DIRECTORY` with the repo's objects in `GIT_ALTERNATE_OBJECT_DIRECTORIES`. Clean up both on exit.
 
-Locally, review `git diff <base> <snapshot>` and read `git show <snapshot>:<path>`. Use HEAD as base. If unborn, use the empty tree (`git mktree` with empty stdin) and set `commit` to `null`.
+Locally, review `git diff <base> <snapshot>` and read `git show <snapshot>:<path>`. Use HEAD as base. If unborn, use the empty tree (`git mktree` with empty stdin) and set `commit` to `null`. Recompute `snapshot` just before writing JSON or replying `No findings.`, and abort if it or HEAD changed.
 
 An optional output path may follow the scope. Confirm the scope with the user unless the caller says nobody is there to answer.
 
