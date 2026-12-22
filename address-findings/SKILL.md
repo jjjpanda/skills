@@ -9,7 +9,7 @@ One argument: a PR number or a findings JSON file.
 
 **PR**: fetch the PR, its diff, and all three comment kinds with `--paginate` (inline `pulls/{pr}/comments`, review-level `pulls/{pr}/reviews`, general `issues/{pr}/comments`). Stop if `git rev-parse HEAD` differs from `headRefOid`.
 
-**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. Null `line` means an empty or deleted file.
+**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. If there is no `snapshot`, validate against `commit`. Null `line` means an empty or deleted file.
 
 Mark a comment Skipped if you can't find what it refers to or can't interpret it.
 
