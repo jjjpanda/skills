@@ -28,7 +28,7 @@ Otherwise reject it. Also reject structural asymmetry alone and purely stylistic
 ## Fix
 
 Apply the minimal fix for each accepted claim. No opportunistic cleanup, no new comments.
-For `staged` and PR findings, check the working copy first. Skip fixes already present or overlapping unstaged edits. For PR findings, also skip overlaps with staged edits. Leave fixes unstaged.
+For `staged`, PR and commit-range findings, check the working copy first. Skip fixes already present or overlapping unstaged edits. For PR and commit-range findings, also skip overlaps with staged edits. Leave fixes unstaged.
 
 ## Output
 
