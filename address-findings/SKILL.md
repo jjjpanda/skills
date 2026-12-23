@@ -9,7 +9,7 @@ One argument: a PR number or a findings JSON file.
 
 **PR**: fetch the PR, its diff, and all three comment kinds with `--paginate` (inline `pulls/{pr}/comments`, review-level `pulls/{pr}/reviews`, general `issues/{pr}/comments`). Stop if `git rev-parse HEAD` differs from `headRefOid`.
 
-**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. If there is no `snapshot`, validate against `commit`. Null `line` means an empty or deleted file.
+**File**: no GitHub calls. Stop if HEAD differs from `commit` (`null` means unborn). Validate PR findings against `commit`. For [local findings](../review-full/SKILL.md#scope), recompute `snapshot` from `scope`, stop on mismatch, and validate against the snapshot. For scope `file <path>`, validate against the file on disk. For a commit range, validate against `commit`. Null `line` means an empty or deleted file.
 
 Mark a comment Skipped if you can't find what it refers to or can't interpret it.
 
@@ -17,7 +17,7 @@ Mark a comment Skipped if you can't find what it refers to or can't interpret it
 
 If a comment asks for a design or behavior change, ask the user before making it. If nobody is there to answer, mark it Skipped with the question as the reason.
 
-Accept doc errors or omissions confirmed by the implementation. Accept code defects only if all of these hold:
+Accept doc errors or omissions confirmed by the implementation. Accept repeated code, tests that can't fail and missing tests if you can confirm them in the repo. Accept other code defects only if all of these hold:
 - it reaches a user-visible entry point, not only diagnostics, stats or logging,
 - you can state the inputs that trigger it and the bad output,
 - it isn't handled elsewhere,
