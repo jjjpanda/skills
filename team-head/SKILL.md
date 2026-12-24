@@ -4,10 +4,10 @@ description: Lead a shared goal that agents in any app can work on, through agen
 ---
 
 1. **Find the guard.** Run `git config --global --get hook.agent-guard-msg.command`. `guard.py` is in the `agent-guard` folder it names. If it prints nothing, tell the user this needs [agent-guard](https://github.com/jjjpanda/agent-guard), and stop.
-2. **Write the goal** to a new file in `~/.agents/state/notes/`: its title on the first line, and what done means below. If the user hasn't said what done means, ask.
-3. **Start it.** `<app>` is `claude`, `codex`, `antigravity` or `opencode`, whichever you run in:
+2. **Check the goal.** If the user hasn't said what done means, ask them.
+3. **Start the goal.** For `<app>`, use the app you run in (`claude`, `codex`, `antigravity` or `opencode`).
 
-   `python -I -S "<agent-guard folder>/guard.py" team goal "<file>" --as <app> --repo "<repo>"`
+   `python -I -S "<agent-guard folder>/guard.py" team goal --as <app> --repo "<repo>"`
 
 Then do what it prints. Each command prints the next one.
 
