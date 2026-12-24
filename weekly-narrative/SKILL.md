@@ -49,8 +49,7 @@ Rules:
 
 Before writing, confirm that each `[[target]]` in the narrative is an existing note, including links copied from daily notes. Glob the vault for `**/<target>.md`, where `<target>` is the part before any `|`, `#` or `^`. The filename must match the whole target, not just part of it.
 
-If there's no match, find the note's full name and check that instead. If there is no such note, write the name as plain text with no brackets. Obsidian doesn't index links inside `ai_summary`, so a dead one goes unnoticed.
-
+If there's no match, find the note's full name and check that instead. If there is no such note, write the name as plain text with no brackets.
 ## Step 5: Write to Frontmatter
 
 Add `ai_summary` as a folded scalar to the weekly note's YAML frontmatter:
