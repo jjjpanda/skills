@@ -20,9 +20,11 @@ def pull(folder: Path) -> str:
 
 def bump(folder: Path) -> str:
     skills = folder / "skills"
+    pull(folder)
+    git(folder, "submodule", "update", "--init", "skills")
     git(skills, "fetch", "--quiet", "origin")
     git(skills, "checkout", "--quiet", "--detach", "origin/master")
-    if git(folder, "diff", "HEAD", "--name-only", "--", "skills"):
+    if git(folder, "diff", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills"):
         git(folder, "commit", "--quiet", "-m", "Update skills submodule", "--", "skills")
     git(folder, "push", "--quiet")
     return f"skills at {git(skills, 'rev-parse', '--short', 'HEAD')}, pushed"

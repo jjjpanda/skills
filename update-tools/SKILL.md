@@ -10,7 +10,7 @@ Don't run the script yourself, because it pushes. Ask the user to type this, wit
 It needs Python 3.11 or newer, and reads two lists from `~/.agents/tools.toml`:
 
 - **`pull`:** it pulls each of these folders.
-- **`skills_inside`:** in each of these repos, it moves the `skills` submodule to the newest `master`, commits only that, and pushes the current branch. Other local commits on that branch are pushed too.
+- **`skills_inside`:** in each of these repos, it pulls, moves the `skills` submodule to the newest `master`, commits only that, and pushes the current branch. Other local commits on that branch are pushed too.
 
 Unsaved edits are kept. If a line says `STOPPED`, tell the user why, and don't force it.
 
