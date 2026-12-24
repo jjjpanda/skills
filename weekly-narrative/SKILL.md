@@ -45,6 +45,12 @@ Rules:
 - No bullet points, no structure — just a single prose paragraph
 - Plain, natural voice — no em-dashes and no AI/corporate tells ("defined by", "navigated", "underscored", "leveraged", "delved into", "seamless", "robust")
 
+## Step 4b: Check Every Link
+
+Before writing, confirm that each `[[target]]` in the narrative is an existing note, including links copied from daily notes. Glob the vault for `**/<target>.md`, where `<target>` is the part before any `|`, `#` or `^`. The filename must match the whole target, not just part of it.
+
+If there's no match, find the note's full name and check that instead. If there is no such note, write the name as plain text with no brackets.
+
 ## Step 5: Write to Frontmatter
 
 Add `ai_summary` as a folded scalar to the weekly note's YAML frontmatter:
@@ -54,7 +60,7 @@ ai_summary: >
   Spent most of the week... [narrative continues as wrapped lines, 2-space indented]
 ```
 
-Use YAML folded scalar (`>`): indent each line of the paragraph by 2 spaces. Line-wrap at ~100 chars for readability. The `>` folds line breaks into spaces when parsed, producing a clean single paragraph.
+Use YAML folded scalar (`>`): indent each line of the paragraph by 2 spaces. Line-wrap at ~100 chars for readability, but never break or shorten a link target: keep each `[[...]]` on one line, even if that line runs long. The `>` folds line breaks into spaces when parsed, producing a clean single paragraph.
 
 If `ai_summary` already exists, replace it. Re-read the file immediately before editing. Edit the file in place — do not rewrite the whole file.
 
