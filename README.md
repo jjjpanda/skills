@@ -10,4 +10,4 @@ Obsidian skills copied from [obsidianmd/obsidian-skills](https://github.com/obsi
 
 `team-head` and `team-worker` need my [agent-guard](https://github.com/jjjpanda/agent-guard).
 
-`update-tools` pulls the folders listed in `~/.agents/tools.toml`.
+`update-tools` reads its folders from `~/.agents/tools.toml`.
