@@ -27,7 +27,6 @@ def bump(folder: Path) -> str:
     changed = git(folder, "diff", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills")
     if changed:
         git(folder, "commit", "--quiet", "-m", "Update skills submodule", "--", "skills")
-    # A pointer that differs from upstream is left over from a push that failed.
     if changed or git(folder, "diff", "@{u}", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills"):
         git(folder, "push", "--quiet")
         return f"skills at {git(skills, 'rev-parse', '--short', 'HEAD')}, pushed"

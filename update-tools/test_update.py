@@ -39,8 +39,6 @@ class BumpTests(unittest.TestCase):
 
 
 class RetryTests(unittest.TestCase):
-    """Real repos, to check what counts as a skills change waiting to be pushed."""
-
     def setUp(self):
         temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(temp.cleanup)
