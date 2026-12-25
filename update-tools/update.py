@@ -24,14 +24,31 @@ def bump(folder: Path) -> str:
     git(folder, "submodule", "update", "--init", "skills")
     git(skills, "fetch", "--quiet", "origin")
     git(skills, "checkout", "--quiet", "--detach", "origin/master")
-    if git(folder, "diff", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills"):
+    changed = git(folder, "diff", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills")
+    if changed:
         git(folder, "commit", "--quiet", "-m", "Update skills submodule", "--", "skills")
-    git(folder, "push", "--quiet")
-    return f"skills at {git(skills, 'rev-parse', '--short', 'HEAD')}, pushed"
+    if changed or git(folder, "diff", "@{u}", "HEAD", "--name-only", "--ignore-submodules=dirty", "--", "skills"):
+        git(folder, "push", "--quiet")
+        return f"skills at {git(skills, 'rev-parse', '--short', 'HEAD')}, pushed"
+    return f"skills at {git(skills, 'rev-parse', '--short', 'HEAD')}, unchanged"
 
 
 def main() -> int:
-    listed = tomllib.loads(LIST.read_text(encoding="utf-8"))
+    try:
+        listed = tomllib.loads(LIST.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        print("STOPPED. Missing ~/.agents/tools.toml; create it with pull and skills_inside lists.", file=sys.stderr)
+        return 1
+    except (OSError, UnicodeError, tomllib.TOMLDecodeError):
+        print("STOPPED. Cannot read ~/.agents/tools.toml; check its permissions, UTF-8 encoding, and TOML syntax.", file=sys.stderr)
+        return 1
+    for key in ("pull", "skills_inside"):
+        if key not in listed:
+            print(f"STOPPED. ~/.agents/tools.toml is missing the '{key}' key; add a list of folders (or []).", file=sys.stderr)
+            return 1
+        if not isinstance(listed[key], list) or not all(isinstance(name, str) for name in listed[key]):
+            print(f"STOPPED. '{key}' in ~/.agents/tools.toml must be a list of folder strings.", file=sys.stderr)
+            return 1
     failed = 0
     for step, names in ((pull, listed["pull"]), (bump, listed["skills_inside"])):
         for name in names:

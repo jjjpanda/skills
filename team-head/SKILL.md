@@ -11,4 +11,8 @@ description: Lead a shared goal that agents in any app can work on, through agen
 
 Then do what it prints. Each command prints the next one.
 
+Ask the user before spawning sub-agents, unless they have already explicitly authorized that delegation in this session. Starting a team goal alone does not authorize spawning sub-agents.
+
 Give tasks that run at the same time different files to change. If a task needs another's work, add it after that work is merged.
+
+After opening the PR, give the user its link and stop. Do not merge the PR, run `team finish`, or keep monitoring it unless the user asks.
