@@ -1,6 +1,6 @@
 #!/bin/sh
 while read -r _ _ remote_ref _; do
   if [ "$remote_ref" = refs/heads/master ]; then
-    echo "Once this push lands, ask the user to type: ! python \"$(dirname "$0")/update.py\"" >&2
+    echo "Once this push lands, ask the user to type: python \"$(dirname "$0")/update.py\"" >&2
   fi
 done
