@@ -21,8 +21,8 @@ Never pass the ledger or another agent's trace to an agent.
 
 1. **Check**: for a PR, `headRefOid` equals local HEAD, HEAD is on the PR's branch (not detached), and the tree is clean. For a range, HEAD is on a branch and the tree is clean. For `working-tree`, there are edits. Otherwise stop.
 2. **Review**: run a fresh foreground subagent on `review-full` with the scope (for a range, `<base SHA>..<HEAD SHA>`) and a new temp output path. Tell it nobody is there to answer. Stop if it fails or the head moved.
-3. The review is clean if it replies `No findings.` and wrote no file. Otherwise stop as failed unless the file is a non-empty JSON array. Run the caller's command, if set, with the file path, or with no argument when clean. Stop if it fails. If clean, stop: success. With a caller, stop at the round cap before any fix; hand the findings back as open. HEAD stays at the reviewed commit.
-4. **Filter**: drop findings the ledger already marks rejected or skipped, keeping their old verdict. If nothing is left, stop with `Re-raised only findings already rejected or skipped`.
+3. The review is clean if it replies `No findings.` and wrote no file. Otherwise stop as failed unless the file is a non-empty JSON array. Run the caller's command, if set, with the file path, or with no argument when clean. If it fails, first retry as the caller said, if they did; stop if it still fails. If clean, stop: success.
+4. **Filter**: drop findings the ledger already marks rejected or skipped, keeping their old verdict and reason. If nothing is left, stop with `Re-raised only findings already rejected or skipped`. With a caller at the round cap, stop here, before any fix, and hand the rest back as open. HEAD stays at the reviewed commit.
 5. **Conflicts**: ask the user about reversals of accepted fixes. Edit or drop findings accordingly, logging dismissals as `rejected` with reasons in the ledger. With a caller, set them aside as open instead. Stop if none remain.
 6. **Fix**: write the rest to a new temp file. Run a fresh foreground subagent on `address-findings` with that path. Tell it nobody is there to answer and not to touch GitHub. Stop if any entry lacks a verdict or reason.
 7. Stop if no fixes were applied. **Commit** (PR or range): check that the diff matches only the accepted fixes, otherwise stop. Make one commit with a one-line message. For a PR, push it, and stop if rejected. Never force.
@@ -40,6 +40,6 @@ List the rejections, and any findings dropped because of the log.
 
 For a conflict, show the two findings side by side.
 
-On any stop, save the open findings, if any, to one temp JSON file and give its path. Open means no verdict or `skipped`, at the latest location and commit (PR or range). Also list fixes that never reached the PR or branch. If the cap hit right after a fix, say the result was not reviewed.
+On any stop, save the open findings, if any, to one temp JSON file and give its path. Open means no verdict or `skipped`, at the latest location and commit (PR or range). With a caller, also save the last review's rejected findings to a separate file, each with `"verdict": "rejected"` and its `reason`, and give that path. Also list fixes that never reached the PR or branch. If the cap hit right after a fix, say the result was not reviewed.
 
 Then ask the user about the skipped findings, and log any they reject. With a caller, instead hand open conflicts and skipped findings back to it.
