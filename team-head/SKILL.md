@@ -15,4 +15,11 @@ Ask the user before spawning sub-agents, unless they have already explicitly aut
 
 Give tasks that run at the same time different files to change. If a task needs another's work, add it after that work is merged.
 
+If the goal comes from GitHub issues:
+- First -> look up each issue's open project boards and status names via `gh`.
+- No open board or `gh` fails -> tell the user and carry on.
+- Already in progress or in review -> stop and tell the user before starting.
+- Goal saved -> mark each issue as in progress.
+- PR open -> mark it as in review, if the board has that.
+
 After opening the PR, give the user its link and stop. Do not merge the PR, run `team finish`, or keep monitoring it unless the user asks.
