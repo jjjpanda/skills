@@ -13,7 +13,7 @@ description: Take tasks from a goal that another agent leads, through agent-guar
    - Nothing to do yet → keep waiting for your first job.
    - Job done → tell the user the result, then leave.
    - Job done, and the user asked for more, such as `/team-worker keep going` → run `team take` again instead of leaving.
-   - Under 50% context left → finish the job you hold, then leave.
+   - Under 50% context left → finish the job you hold, then leave, even if the user asked for more.
    - Time is up, the goal has ended, or the user says stop → leave.
 
 **To leave:**
