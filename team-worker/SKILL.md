@@ -8,12 +8,21 @@ description: Take tasks from a goal that another agent leads, through agent-guar
 
    `python -I -S "<agent-guard folder>/guard.py" team take --as <app> --repo "<repo>"`
 
-Then do what it prints. Each command prints the next one. If nothing is ready yet, keep waiting for the first job. If the guard says your time is up, stop; run the `take` it prints only if the user asks.
+3. **Do what it prints.** Each command prints the next one. If they clash, these rules win:
 
-Do one task or review, tell the user the result, run `team leave` and stop, even if the guard prints a way to take more. Take more only if the user asked, such as `/team-worker keep going`: then run `team take` after each job instead of leaving. With under 50% context left, finish the job you hold, but take no new one. Also stop when the guard says the goal has ended, or the user says so.
+   - Nothing to do yet → keep waiting for your first job.
+   - Job done → tell the user the result, then leave.
+   - Job done, and the user asked for more, such as `/team-worker keep going` → run `team take` again instead of leaving.
+   - Under 50% context left → finish the job you hold, then leave.
+   - Time is up, the goal has ended, or the user says stop → leave.
 
-When stopping, cancel any pending `team take` wait and do not run `team take` again. If you still hold a task, save its progress and reason for stopping in the draft file, then use the `team back` command printed by `team folder` to hand it back before exiting. If that fails, report the held task and failure to the user. Then run:
+**To leave:**
 
-`python -I -S "<agent-guard folder>/guard.py" team leave --as <name> --repo "<repo>"`
+1. Cancel any `team take` that is still waiting.
+2. If you still hold a task → save your progress and why you stopped in the draft file. Then run the `team back` command that `team folder` printed.
+3. Run this, with the name the guard gave you. Then stop:
 
-`<name>` is the name the guard gave you. If this fails, tell the user. Resume taking tasks only when the user asks you to rejoin.
+   `python -I -S "<agent-guard folder>/guard.py" team leave --as <name> --repo "<repo>"`
+
+- A step fails → tell the user, and name any task you still hold.
+- After you leave → run `team take` again only if the user asks.
