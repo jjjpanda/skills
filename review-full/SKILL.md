@@ -25,11 +25,13 @@ A doc that omits or understates what its script does (elevation, env vars, side 
 
 Report code that repeats something the repo, the standard library or a dependency already has.
 
+Report backup copies, and code kept only for old behavior, unless the goal asks for them.
+
 Look closely at changes to hooks, CI, agent rules, dependencies and tests. Report a test that can't fail.
 
 Don't report a code issue unless:
-- it reaches a user-visible entry point, not only diagnostics, stats or logging (repeated code and tests that can't fail are exempt),
-- you can state the inputs that trigger it and the bad output, or name what it repeats or why it can't fail,
+- it reaches a user-visible entry point, not only diagnostics, stats or logging (repeated code, backup copies, code kept only for old behavior and tests that can't fail are exempt),
+- you can state the inputs that trigger it and the bad output, or name what it repeats, what old thing it keeps or why it can't fail,
 - it isn't handled elsewhere,
 - it doesn't rest on guessing an external schema, table or enum you can't read in the repo.
 
