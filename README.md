@@ -1,13 +1,6 @@
 # skills
 
-Shared agent skills! 
+Shared skills for coding agents.
+Put this repo in your app's skills folder, such as `~/.claude/skills`.
 
-Obsidian skills copied from [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills).
-
-`socratic-tutor` copied from [janestreet/agent_skills](https://github.com/janestreet/agent_skills).
-
-`query-vault` and `rebuild-vault-index` need my [embedding-viewer](https://github.com/jjjpanda/embedding-viewer) Obsidian plugin.
-
-`team-head` and `team-worker` need my [agent-guard](https://github.com/jjjpanda/agent-guard).
-
-`update-tools` reads its folders from `~/.agents/tools.toml`.
+Some are from [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) and [agent_skills](https://github.com/janestreet/agent_skills).
